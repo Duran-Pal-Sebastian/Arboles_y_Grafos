@@ -8,7 +8,7 @@ namespace ArbolBusqueda
         public Nodo Derecho;
         public Nodo(int dato)
         {
-            dato = dato;
+            this.dato = dato;
             Izquierdo = null;
             Derecho = null;
         }
@@ -18,7 +18,7 @@ namespace ArbolBusqueda
         public Nodo Raiz;
         public void Insertar(int dato)
         {
-            Raiz = InsertatNodo(Raiz, dato);
+            Raiz = InsertarNodo(Raiz, dato);
         }
 
         private Nodo InsertarNodo(Nodo actual, int dato)
@@ -44,15 +44,15 @@ namespace ArbolBusqueda
 
             while (actual != null)
             {
-                if (dato == actual.Dato)
+                if (dato == actual.dato)
                     return true;
 
-                if (dato < actual.Dato)
+                if (dato < actual.dato)
                     actual = actual.Izquierdo;
                 else
                     actual = actual.Derecho;
             }
-            return false
+            return false;
 
         }
 
@@ -86,7 +86,7 @@ namespace ArbolBusqueda
 
                 actual.dato = sucesor.dato;
 
-                actual.Derecho = EliminarNodo(actual.Derecho, sucesor.Dato);
+                actual.Derecho = EliminarNodo(actual.Derecho, sucesor.dato);
             }
             return actual;
         }
@@ -96,7 +96,7 @@ namespace ArbolBusqueda
         {
             if (actual != null)
             {
-                Console.WriteLine(actual.dato + "");
+                Console.Write(actual.dato + " ");
                 Preorden(actual.Izquierdo);
                 Preorden(actual.Derecho);
             }
@@ -108,7 +108,7 @@ namespace ArbolBusqueda
             if (actual != null)
             {
                 Inorden(actual.Izquierdo);
-                Console.WriteLine(actual.dato + "");
+                Console.Write(actual.dato + " ");
                 Inorden(actual.Derecho);
             }
         }
@@ -120,7 +120,7 @@ namespace ArbolBusqueda
             {
                 Postorden(actual.Izquierdo);
                 Postorden(actual.Derecho);
-                Console.WriteLine(actual.dato + "");
+                Console.Write(actual.dato + " ");
             }
         }
 
@@ -149,14 +149,23 @@ namespace ArbolBusqueda
                 if (!int.TryParse(Console.ReadLine(), out opcion))
                 {
                     Console.WriteLine("Opcion invalida.");
+                    Console.WriteLine();
                     continue;
                 }
                 switch (opcion)
                 {
                     case 1:
-                        Console.WriteLine("Numero a insertar: ");
-                        if (!int.TryParse(Console.ReadLine(), out numero))
-                            arbol.Insertar(numero);
+                        Console.Write("Numero a insertar: ");
+                        if (int.TryParse(Console.ReadLine(), out numero))
+                        {
+                            if (arbol.Buscar(numero))
+                                Console.WriteLine("El dato ya existe");
+                            else
+                            {
+                                arbol.Insertar(numero);
+                                Console.WriteLine("Numero insertado exitosamente.");
+                            }
+                        }
                         else
                             Console.WriteLine("Numero invalido.");
                         break;
@@ -172,7 +181,7 @@ namespace ArbolBusqueda
                         break;
 
                     case 3:
-                        Console.WriteLine("Numero a eliminar: ");
+                        Console.Write("Numero a eliminar: ");
                         if (int.TryParse(Console.ReadLine(), out numero))
                         {
                             if (arbol.Buscar(numero))
@@ -188,23 +197,48 @@ namespace ArbolBusqueda
                         break;
 
                     case 4:
+                        if (arbol.Raiz == null)
+                        {
+                            Console.WriteLine("El arbol esta vacio.");
+                            break;
+                        }
                         Console.Write("Preorden: ");
                         arbol.Preorden(arbol.Raiz);
                         Console.WriteLine();
                         break;
 
                     case 5:
+                        if (arbol.Raiz == null)
+                        {
+                            Console.WriteLine("El arbol esta vacio.");
+                            break;
+                        }
                         Console.Write("Inorden: ");
                         arbol.Inorden(arbol.Raiz);
                         Console.WriteLine();
                         break;
 
                     case 6:
+                        if (arbol.Raiz == null)
+                        {
+                            Console.WriteLine("El arbol esta vacio.");
+                            break;
+                        }
                         Console.Write("Postorden: ");
                         arbol.Postorden(arbol.Raiz);
                         Console.WriteLine();
                         break;
+
+                    case 7:
+                        Console.WriteLine("Saliendo...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opcion invalida.");
+                        break;
                 }
-        } while (opcion != 7);
+                Console.WriteLine();
+            } while (opcion != 7);
+        }
     }
 }
